@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sage 技能静态台账</title>
+<style>
+  :root { color-scheme: light dark; --line: #d7dbe0; --muted: #5b636d; }
+  body { font: 14px/1.5 -apple-system, "Segoe UI", "PingFang SC", sans-serif; margin: 32px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.meta { color: var(--muted); margin: 0 0 20px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  td code { font-size: 12px; }
+  .level { display: inline-block; min-width: 28px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; text-align: center; }
+  .level-L3 { border-color: #2f8f5b; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .card b { display: block; font-size: 18px; }
+</style>
+</head>
+<body>
+<h1>Sage 技能静态台账</h1>
+<p class="meta">schema sage-skill-ledger-v1 · 生成于 2026-12-12T00:00:00.000Z · 来源 library(2)、sage-pilot(23)</p>
+<div class="cards">
+  <div class="card"><b>25</b>扫描技能</div>
+  <div class="card"><b>0</b>L3 已验证</div>
+  <div class="card"><b>0</b>L2</div>
+  <div class="card"><b>22</b>L1</div>
+  <div class="card"><b>3</b>L0</div>
+  <div class="card"><b>2</b>待补来源</div>
+  <div class="card"><b>0</b>重复组</div>
+</div>
+<table>
+<thead><tr><th>技能</th><th>来源</th><th>等级</th><th>状态</th><th>判据</th><th>路径</th></tr></thead>
+<tbody>
+<tr data-level="L1">
+      <td><code>birdview</code></td>
+      <td>library</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>.agents/skills/birdview/SKILL.md</td>
+    </tr>
+<tr data-level="L0">
+      <td><code>birdview-compatibility</code></td>
+      <td>library</td>
+      <td><span class="level level-L0">L0</span></td>
+      <td>active</td>
+      <td>A:NAME_FOLDER_MISMATCH</td>
+      <td>.agents/skills/birdview/compatibility-audit/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>ab-test-setup</code><br><span class="skill-title">A/B测试设置</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>ab-test-setup/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>conflict-of-interest-check</code><br><span class="skill-title">利益冲突检查</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>conflict-of-interest-check/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>ecommerce-business-insights</code><br><span class="skill-title">电商经营洞察</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>ecommerce-business-insights/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>ecommerce-monthly-review</code><br><span class="skill-title">电商月度复盘</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>ecommerce-monthly-review/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>ecommerce-quarterly-strategy</code><br><span class="skill-title">电商季度战略</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>ecommerce-quarterly-strategy/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>market-scenario-modeler</code><br><span class="skill-title">市场情景建模（TAM/SAM/SOM）</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>market-scenario-modeler/SKILL.md</td>
+    </tr>
+<tr data-level="L0">
+      <td><code>multichannel-inventory-sync</code><br><span class="skill-title">多渠道库存同步</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L0">L0</span></td>
+      <td>pending_provenance</td>
+      <td>A:PENDING_PROVENANCE</td>
+      <td>multichannel-inventory-sync/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-agentic-pnl-analyst</code><br><span class="skill-title">Agent 驱动的 P&amp;L 归因分析 — SKU 级成本拆解</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-agentic-pnl-analyst/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-business-scale-kpi-growth-achievement</code><br><span class="skill-title">生意规模三维KPI监控 — 销售增长率/计划达成率/GMV完成比的实时预警与归因</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-business-scale-kpi-growth-achievement/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-compliance-ml-risk-scoring</code><br><span class="skill-title">Compliance ML Risk Scoring — 合规 ML 风险评分：用机器学习量化违规概率</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-compliance-ml-risk-scoring/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-contextual-bandits-rec</code><br><span class="skill-title">Contextual Bandits Recommendation — 在线探索-利用均衡推荐</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-contextual-bandits-rec/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-cross-platform-user-identity</code><br><span class="skill-title">跨平台用户 ID 统一 — Amazon/TikTok/独立站身份解析</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-cross-platform-user-identity/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-decision-audit-trail-ontology</code><br><span class="skill-title">AI决策审计追踪本体 — 供应链自动化决策的完整记录、回溯与合规证明</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-decision-audit-trail-ontology/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-entity-resolution-kg-dedup</code><br><span class="skill-title">KG 实体消歧与去重（Entity Resolution &amp; Deduplication）</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-entity-resolution-kg-dedup/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-explainable-review-adjudication</code><br><span class="skill-title">可解释评论真伪裁决 — 证据图+LLM推理</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-explainable-review-adjudication/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-llm-experiment-hypothesis</code><br><span class="skill-title">LLM 辅助实验假设生成 — AI 驱动的 A/B 测试优先级排序</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-llm-experiment-hypothesis/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-pvm-attribution-window-harmonization</code><br><span class="skill-title">PVM 跨平台广告归因窗口统一化 - 母婴跨境多渠道 ROAS 去偏</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-pvm-attribution-window-harmonization/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-real-options-product-launch-timing</code><br><span class="skill-title">实物期权新品上架时机决策 — Black-Scholes期权定价迁移至新品发布</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-real-options-product-launch-timing/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-sc-whatif-scenario-analysis-engine</code><br><span class="skill-title">供应链What-If情景分析引擎 — 因果ML参数化多情景对比与韧性量化评估</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-sc-whatif-scenario-analysis-engine/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>p2s-tag-fairness-bias-audit</code><br><span class="skill-title">Tag Fairness &amp; Bias Audit — 标签系统算法偏见检测与公平性修正</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>p2s-tag-fairness-bias-audit/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>product-attribute-analyzer</code><br><span class="skill-title">产品属性分析器</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>product-attribute-analyzer/SKILL.md</td>
+    </tr>
+<tr data-level="L0">
+      <td><code>product-launch-planner</code><br><span class="skill-title">产品发布规划器</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L0">L0</span></td>
+      <td>pending_provenance</td>
+      <td>A:PENDING_PROVENANCE</td>
+      <td>product-launch-planner/SKILL.md</td>
+    </tr>
+<tr data-level="L1">
+      <td><code>terminology-standardizer</code><br><span class="skill-title">术语标准化器</span></td>
+      <td>sage-pilot</td>
+      <td><span class="level level-L1">L1</span></td>
+      <td>active</td>
+      <td>A:pass · B:missing</td>
+      <td>terminology-standardizer/SKILL.md</td>
+    </tr>
+</tbody>
+</table>
+<p class="meta">L0–L2 不显示等级徽标；桌面端只有 L3 显示「已验证」。本台账是离线静态检查结果，不代表模型实跑成绩。</p>
+</body>
+</html>
