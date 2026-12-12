@@ -44,10 +44,13 @@ test('CLI --apply 无 --authorized：拒绝执行（退 2，不写盘）', () =>
 });
 
 
-test('输出路径回归：OUT_DIR 位于「skill管理/docs/specs」下（2026-10-01 路径缺陷修复的固定测试）', async () => {
+test('输出路径回归：OUT_DIR 位于仓内 docs/specs 下（2026-10-01 路径缺陷修复的固定测试）', async () => {
   const mod = await import(SCRIPT);
   const { OUT_DIR, REPO } = mod;
-  assert.ok(REPO.replace(/\/$/, '').endsWith(join('思维库', 'skill管理')), REPO);
-  assert.ok(OUT_DIR.includes(join('skill管理', 'docs', 'specs')), OUT_DIR);
+  const repo = REPO.replace(/\/$/, '');
+  // The regression is "OUT_DIR must stay inside this repository's docs/specs tree". The old
+  // external checkout name is not a fact this repository can assert; the containment is.
+  assert.ok(OUT_DIR === repo || OUT_DIR.startsWith(`${repo}/`), OUT_DIR);
+  assert.ok(OUT_DIR.includes(join('docs', 'specs')), OUT_DIR);
   assert.ok(OUT_DIR.endsWith(join('t2-0')) && OUT_DIR.includes('120-w5-t2-sequence'), OUT_DIR);
 });

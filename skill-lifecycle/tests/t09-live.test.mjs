@@ -14,19 +14,10 @@ import { stopRun } from '../control/stop-run.mjs';
 import { preflight } from '../control/preflight.mjs';
 
 // 运行时基座（2026-10-01 切换 Sage）：T_APP_ROOT 覆盖 → Sage 内置 harness 构建 → Sage 开发树（dist 重建窗口兜底）→ 旧应用路径；找不到即显式失败。
-const APP = (() => {
-  const fs = process.getBuiltinModule('node:fs');
-  const path = process.getBuiltinModule('node:path');
-  const candidates = [
-    process.env.T_APP_ROOT,
-    '/Users/lute/project/Sage/vendor/dsh-desktop/dsh-plugin-desktop/dist/mac-arm64/DSH Desktop.app/Contents/Resources/app',
-    '/Users/lute/project/Sage/vendor/dsh-desktop/dsh-plugin-desktop',
-    '/Applications/DSH Desktop.app/Contents/Resources/app',
-  ].filter(Boolean);
-  const found = candidates.find(candidate => fs.existsSync(path.join(candidate, 'package.json')));
-  if (!found) throw new Error(`harness app root 未找到（试过：${candidates.join(' | ')}；可用 T_APP_ROOT 指定）`);
-  return found;
-})();
+import { resolveHarnessAppRoot } from './support/harness-app-root.mjs';
+const APP = resolveHarnessAppRoot();
+import { trialFixtureSkipReason } from './support/trial-fixtures.mjs';
+const REPORT_FIXTURE_SKIP = trialFixtureSkipReason(['workspace/inputs/report.md']);
 const TRIAL_HOME = join(import.meta.dirname, '..', 'trial-home');
 const EVIDENCE = join(TRIAL_HOME, 'evidence');
 const SETTINGS = join(homedir(), '.dsh', 'settings.yaml');
@@ -210,7 +201,7 @@ async function makeFixture(t, { route = 'scripted', mountPiAi = false } = {}) {
   };
 }
 
-test('the fixture drives a scripted turn through the controlled chain', async (t) => {
+test('the fixture drives a scripted turn through the controlled chain', REPORT_FIXTURE_SKIP === null ? {} : { skip: REPORT_FIXTURE_SKIP }, async (t) => {
   const f = await makeFixture(t);
   f.push(toolCallTurn('call-1', 'trial_read', { fileId: 'report', offset: 0, limit: 100 }));
   f.push(textTurn('done'));
@@ -221,7 +212,7 @@ test('the fixture drives a scripted turn through the controlled chain', async (t
   assert.ok(f.audit.some(entry => entry.kind === 'tool_call' && entry.tool === 'trial_read' && entry.ok === true));
 });
 
-test('mounting pi-ai alone does not break a scripted turn (zero egress)', async (t) => {
+test('mounting pi-ai alone does not break a scripted turn (zero egress)', REPORT_FIXTURE_SKIP === null ? {} : { skip: REPORT_FIXTURE_SKIP }, async (t) => {
   const f = await makeFixture(t, { mountPiAi: true });
   f.push(textTurn('still fine'));
   assert.equal(await f.send('pi-ai presence check', 30000), 'idle');
